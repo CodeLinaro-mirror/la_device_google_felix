@@ -80,25 +80,14 @@
             "Multiplier":1
         },
         {
-            "Name":"CLOSE-SUB1",
-            "Type":"UNKNOWN",
-            "Hidden":true,
-            "VirtualSensor":true,
-            "Formula":"WEIGHTED_AVG",
-            "Combination":["neutral_therm", "skin_therm", "usb_pwr_therm", "outer_disp_therm"],
-            "Coefficient":[-0.15, -0.45, 0.2, 1.5],
-            "Offset":-670,
-            "Multiplier":0.001
-        },
-        {
             "Name":"CLOSE-SUB2",
             "Type":"UNKNOWN",
             "Hidden":true,
             "VirtualSensor":true,
             "Formula":"WEIGHTED_AVG",
-            "Combination":["neutral_therm", "skin_therm", "usb_pwr_therm", "outer_disp_therm", "gnss_tcxo_therm"],
-            "Coefficient":[0.3, 0.3, -0.1, 0.4, 0.1],
-            "Offset":2500,
+            "Combination":["neutral_therm", "skin_therm", "usb_pwr_therm", "gnss_tcxo_therm"],
+            "Coefficient":[0.259, 0.652, -0.161, 0.03],
+            "Offset":8450,
             "Multiplier":0.001
         },
         {
@@ -151,8 +140,8 @@
             "Hidden":true,
             "VirtualSensor":true,
             "Formula":"MAXIMUM",
-            "Combination":["CLOSE-SUB1", "CLOSE-SUB2", "CLOSE-SUB3", "CLOSE-SUB4", "CLOSE-SUB5"],
-            "Coefficient":[1.0, 1.0, 1.0, 1.0, 1.0],
+            "Combination":["CLOSE-SUB2", "CLOSE-SUB3", "CLOSE-SUB4", "CLOSE-SUB5"],
+            "Coefficient":[1.0, 1.0, 1.0, 1.0],
             "Multiplier":0.001
         },
         {
@@ -182,9 +171,9 @@
             "Hidden":true,
             "VirtualSensor":true,
             "Formula":"WEIGHTED_AVG",
-            "Combination":["neutral_therm", "quiet_therm", "skin_therm", "usb_pwr_therm", "inner_disp_therm", "gnss_tcxo_therm"],
-            "Coefficient":[-0.15, -1.05, 0.1, 0.25, 1.85, 0.05],
-            "Offset":-990,
+            "Combination":["skin_therm", "usb_pwr_therm", "inner_disp_therm", "gnss_tcxo_therm"],
+            "Coefficient":[0.385, 0.075, 0.348, 0.302],
+            "Offset":-4950,
             "Multiplier":0.001
         },
         {
@@ -243,7 +232,7 @@
         {
             "Name":"VIRTUAL-SKIN-CHARGE",
             "Type":"UNKNOWN",
-            "Version":"0.2",
+            "Version":"0.3",
             "Hidden":true,
             "VirtualSensor":true,
             "TriggerSensor":"skin_therm",
@@ -258,14 +247,14 @@
             "PIDInfo": {
                 "K_Po":["NAN", "NAN", 1000, "NAN", "NAN", "NAN", "NAN"],
                 "K_Pu":["NAN", "NAN", 30, "NAN", "NAN", "NAN", "NAN"],
-                "K_I":["NAN", "NAN", 5, "NAN", "NAN", "NAN", "NAN"],
+                "K_I":["NAN", "NAN", 40, "NAN", "NAN", "NAN", "NAN"],
                 "K_D":["NAN", "NAN", 0, "NAN", "NAN", "NAN", "NAN"],
                 "I_Max":["NAN", "NAN", 1500, "NAN", "NAN", "NAN", "NAN"],
-                "S_Power":["NAN", "NAN", 3500, "NAN", "NAN", "NAN", "NAN"],
+                "S_Power":["NAN", "NAN", 3000, "NAN", "NAN", "NAN", "NAN"],
                 "MinAllocPower":["NAN", "NAN", 0, "NAN", "NAN", "NAN", "NAN"],
                 "MaxAllocPower":["NAN", "NAN", 10000, "NAN", "NAN", "NAN", "NAN"],
                 "I_Cutoff":["NAN", "NAN", 14, "NAN", "NAN", "NAN", "NAN"],
-                "I_Default":1000
+                "I_Default":1500
             },
             "ExcludedPowerInfo": [
                 {
@@ -278,7 +267,7 @@
                     "CdevRequest": "chg_mdis",
                     "CdevWeightForPID": [1, 1, 1, 1, 1, 1, 1],
                     "MaxReleaseStep": 1,
-                    "MaxThrottleStep": 1,
+                    "MaxThrottleStep": 2,
                     "CdevCeiling": [0, 10, 11, 11, 12, 12, 12],
                     "LimitInfo": [0, 0, 0, 0, 0, 12, 12]
                 }
