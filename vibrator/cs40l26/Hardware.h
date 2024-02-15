@@ -110,7 +110,7 @@ class HwApi : public Vibrator::HwApi, private HwApiBase {
         return true;
     }
     bool setFFEffect(int fd, struct ff_effect *effect, uint16_t timeoutMs) override {
-        if (((*effect).replay.length != timeoutMs) || (ioctl(fd, EVIOCSFF, effect) < 0)) {
+        if (ioctl(fd, EVIOCSFF, effect) < 0) {
             ALOGE("setFFEffect fail");
             return false;
         } else {
@@ -359,9 +359,7 @@ class HwCal : public Vibrator::HwCal, private HwCalBase {
         return true;
     }
     bool isChirpEnabled() override {
-        bool value;
-        getProperty("chirp.enabled", &value, false);
-        return value;
+        return utils::getProperty("persist.vendor.vibrator.hal.chirp.enabled", false);
     }
     bool getSupportedPrimitives(uint32_t *value) override {
         return getProperty("supported_primitives", value, (uint32_t)0);
@@ -373,7 +371,7 @@ class HwCal : public Vibrator::HwCal, private HwCalBase {
     }
     bool isRedcCompEnabled() override {
         bool value;
-        getProperty("redc.comp.enabled", &value, true);
+        getProperty("redc.comp.enabled", &value, false);
         return value;
     }
     void debug(int fd) override { HwCalBase::debug(fd); }
