@@ -221,12 +221,30 @@ ifdef RELEASE_SVN_FELIX
 TARGET_SVN ?= $(RELEASE_SVN_FELIX)
 else
 # Set this for older releases that don't use build flag
-TARGET_SVN ?= 53
+TARGET_SVN ?= 55
 endif
 
 PRODUCT_VENDOR_PROPERTIES += \
     ro.vendor.build.svn=$(TARGET_SVN)
 
+# Set device family property for SMR
+PRODUCT_PROPERTY_OVERRIDES += \
+    ro.build.device_family=F10
+
+# Set build properties for SMR builds
+ifeq ($(RELEASE_IS_SMR), true)
+    ifneq (,$(RELEASE_BASE_OS_FELIX))
+        PRODUCT_BASE_OS := $(RELEASE_BASE_OS_FELIX)
+    endif
+endif
+
+# Set build properties for EMR builds
+ifeq ($(RELEASE_IS_EMR), true)
+    ifneq (,$(RELEASE_BASE_OS_FELIX))
+        PRODUCT_PROPERTY_OVERRIDES += \
+        ro.build.version.emergency_base_os=$(RELEASE_BASE_OS_FELIX)
+    endif
+endif
 # Vibrator HAL
 $(call soong_config_set,haptics,kernel_ver,v$(subst .,_,$(TARGET_LINUX_KERNEL_VERSION)))
 PRODUCT_VENDOR_PROPERTIES +=\
@@ -235,6 +253,10 @@ PRODUCT_VENDOR_PROPERTIES +=\
     ro.vendor.vibrator.hal.gpio.shift=2 \
     persist.vendor.vibrator.hal.chirp.enabled=0
 ACTUATOR_MODEL := luxshare_ict_lt_xlra1906d
+
+# Override Output Distortion Gain
+PRODUCT_VENDOR_PROPERTIES += \
+    vendor.audio.hapticgenerator.distortion.output.gain=0.52
 
 # Fingerprint
 include device/google/gs101/fingerprint/fpc1540/sw42/fpc1540.mk
@@ -425,5 +447,6 @@ PRODUCT_PACKAGES += \
     AvoidAppsInCutoutOverlay
 
 # Bluetooth device id
+# Felix: 0x410C
 PRODUCT_PRODUCT_PROPERTIES += \
-    bluetooth.device_id.product_id=20494
+    bluetooth.device_id.product_id=16652
